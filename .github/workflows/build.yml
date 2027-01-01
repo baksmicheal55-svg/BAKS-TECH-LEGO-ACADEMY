@@ -2,18 +2,34 @@ name: Build Android APK
 on:
   push:
   workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: BAKS-TECH-LEGO-ACADEMY-Foundation-v1/BAKS-TECH-LEGO-ACADEMY
     steps:
       - uses: actions/checkout@v4
+
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-      - run: flutter create .
-      - run: flutter pub get
-      - run: flutter build apk --release
+
+      - name: Generate Android platform
+        run: flutter create --platforms=android --org com.bakstech --project-name baks_tech_lego_academy .
+
+      - name: Set app name
+        run: |
+          sed -i 's/android:label="[^"]*"/android:label="BAKS TECH Academy"/' android/app/src/main/AndroidManifest.xml
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Build release APK
+        run: flutter build apk --release
+
       - uses: actions/upload-artifact@v4
         with:
-          name: app-release-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          name: baks-tech-academy-apk
+          path: BAKS-TECH-LEGO-ACADEMY-Foundation-v1/BAKS-TECH-LEGO-ACADEMY/build/app/outputs/flutter-apk/app-release.apk
