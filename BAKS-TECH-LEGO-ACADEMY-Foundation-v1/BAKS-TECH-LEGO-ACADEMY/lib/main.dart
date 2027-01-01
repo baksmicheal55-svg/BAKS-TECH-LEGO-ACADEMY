@@ -33,7 +33,7 @@ class BaksAcademyApp extends StatelessWidget {
           foregroundColor: Colors.white,
           centerTitle: false,
         ),
-        cardTheme: CardTheme(
+        cardTheme: CardThemeData(
           elevation: 1,
           color: Colors.white,
           shape: RoundedRectangleBorder(
